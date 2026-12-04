@@ -28,6 +28,7 @@ from .config import validate_config
 from .models import (
     ConfigurationError,
     ColumnDefinition,
+    DataFrameLoadPolicy,
     DiagnosticEvent,
     RuleContext,
     ValidationEvent,

@@ -4182,6 +4182,7 @@ def test_configured_table_loads_without_optional_dataframe_checks(tmp_path):
                         mode="last_non_empty_row",
                         columns=["reference"],
                     ),
+                    load_policy=None,
                 )
             ]
         }

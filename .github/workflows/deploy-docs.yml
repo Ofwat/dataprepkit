@@ -25,16 +25,15 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install sphinx
-          pip install sphinx-rtd-theme
-          pip install -r requirements.txt || true
+          python -m pip install --upgrade pip
+          pip install sphinx sphinx-rtd-theme
 
       - name: Build docs
         working-directory: docs
-        run: make html
+        run: sphinx-build -W --keep-going -b html . _build/html
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: docs/build/html
+          publish_dir: docs/_build/html

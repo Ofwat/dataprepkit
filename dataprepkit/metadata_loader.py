@@ -108,12 +108,14 @@ class DimensionMetadata(BaseModel):
     archive_batch_id: str | None = None
 
     @field_validator("natural_key_cols")
+    @classmethod
     def must_define_key_columns(cls, value: Sequence[str]) -> Sequence[str]:
         if not value:
             raise ValueError("Must provide at least one column.")
         return value
 
     @field_validator("data_columns")
+    @classmethod
     def must_define_data_columns(cls, value: Mapping[str, ColumnSpec]) -> Mapping[str, ColumnSpec]:
         if not value:
             raise ValueError("Must provide at least one column.")
